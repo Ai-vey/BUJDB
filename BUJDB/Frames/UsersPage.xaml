@@ -1,0 +1,56 @@
+﻿<Page x:Class="BUJDB.Frames.UsersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Title="Список пользователей">
+    <Grid Style="{StaticResource MainWindowLayout}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <!-- Панель управления -->
+        <Grid Margin="30,20" Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <!-- Поиск и чекбокс -->
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Поиск: " Style="{StaticResource DarkTextBlock}" 
+                           FontSize="15" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox Name="SearchUsersTB" Height="30" Width="200" VerticalAlignment="Center" 
+                         FontSize="16" TextChanged="SearchUsersTB_TextChanged"/>
+                <CheckBox Name="ShowDeletedCB" Content="Показать удалённых" 
+                          Margin="20,0,0,0" FontSize="14" Checked="ShowDeletedCB_Checked" Unchecked="ShowDeletedCB_Checked"/>
+            </StackPanel>
+            <!-- Кнопки -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Добавить пользователя" Click="AddUserBtn_Click"
+                        Style="{StaticResource AccentButton}" FontSize="16"
+                        Width="180" Height="35" Margin="0,0,10,0"/>
+                <Button Content="Удалить пользователя" Name="DeleteUserBtn" Click="DeleteUserBtn_Click"
+                        Style="{StaticResource SecondaryButton}" Background="Red" Foreground="White"
+                        FontSize="16" Width="180" Height="35"/>
+            </StackPanel>
+        </Grid>
+        <!-- Таблица пользователей -->
+        <DataGrid Name="UsersDG" Grid.Row="1" Margin="30,10" 
+          AutoGenerateColumns="False"
+          CanUserAddRows="False"
+          IsReadOnly="True"
+          SelectionMode="Single"
+          MouseDoubleClick="UsersDG_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Фамилия" Binding="{Binding Surname}" Width="*"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Отчество" Binding="{Binding Patronymic}" Width="*"/>
+                <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="*"/>
+                <!-- Столбец "Удалён" (опционально) -->
+                <DataGridTextColumn Header="Статус" Binding="{Binding IsDeleted, StringFormat='{}{0:Удалён;Активен}'}" Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

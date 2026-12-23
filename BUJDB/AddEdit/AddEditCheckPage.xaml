@@ -1,0 +1,131 @@
+﻿<Page x:Class="BUJDB.AddEdit.AddEditCheckPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d" 
+      d:DesignHeight="1500" d:DesignWidth="900"
+      Title="Проверка оборудования">
+    <Grid Style="{StaticResource MainWindowLayout}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <!-- Заявка -->
+                <TextBlock Text="Заявка:" FontSize="16" Margin="0,5"/>
+                <ComboBox Name="OrderCB" DisplayMemberPath="Name" FontSize="16" Height="35" Width="300" HorizontalAlignment="Left" 
+                          SelectionChanged="OrderCB_SelectionChanged"/>
+
+                <!-- === РЕЖИМ СОЗДАНИЯ: выбор устройств === -->
+                <StackPanel Name="CreationModePanel">
+                    <TextBlock Text="Комплекты:" FontSize="16" Margin="0,15,0,5"/>
+                    <ListBox Name="SetLB" FontSize="16" Height="100" 
+                             SelectionMode="Multiple" Margin="0,5" Width="300" HorizontalAlignment="Left"
+                             SelectionChanged="SetLB_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Name}"/>
+                                    <TextBlock Text=" ("/>
+                                    <TextBlock Text="{Binding SerialNum}"/>
+                                    <TextBlock Text=")"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Text="Блоки:" FontSize="16" Margin="0,15,0,5"/>
+                    <ListBox Name="BlockLB" FontSize="16" Height="100" 
+                             SelectionMode="Multiple" Margin="0,5" Width="300" HorizontalAlignment="Left"
+                             SelectionChanged="BlockLB_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Name}"/>
+                                    <TextBlock Text=" ("/>
+                                    <TextBlock Text="{Binding SerialNum}"/>
+                                    <TextBlock Text=")"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Text="Элементы:" FontSize="16" Margin="0,15,0,5"/>
+                    <ListBox Name="ElementLB" FontSize="16" Height="100" 
+                             SelectionMode="Multiple" Margin="0,5" Width="300" HorizontalAlignment="Left">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Name}"/>
+                                    <TextBlock Text=" ("/>
+                                    <TextBlock Text="{Binding SerialNum}"/>
+                                    <TextBlock Text=")"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <!-- Виды проверок -->
+                    <TextBlock Text="Виды проверок:" FontSize="16" Margin="0,15,0,5"/>
+                    <ScrollViewer Name="ChecksSP_Scroll" Height="200" Background="White" 
+                                  BorderBrush="#BDBDBD" BorderThickness="1" Margin="0,5">
+                        <StackPanel Name="ChecksSP"/>
+                    </ScrollViewer>
+                </StackPanel>
+
+                <!-- === РЕЖИМ РЕДАКТИРОВАНИЯ: отображение устройства === -->
+                <StackPanel Name="EditModePanel" Visibility="Collapsed">
+                    <TextBlock Name="OrderTB" FontSize="16" Margin="0,5" />
+
+                    <TextBlock Text="Устройство:" FontSize="16" Margin="0,15,0,5"/>
+                    <TextBlock Name="DeviceTB" FontSize="16" Margin="0,5" />
+
+                    <TextBlock Text="Производитель:" FontSize="16" Margin="0,15,0,5"/>
+                    <TextBlock Name="MakerTB" FontSize="16" Margin="0,5" />
+
+                    <TextBlock Text="Модель:" FontSize="16" Margin="0,15,0,5"/>
+                    <TextBlock Name="ModelTB" FontSize="16" Margin="0,5" />
+
+                    <TextBlock Text="Серийный номер:" FontSize="16" Margin="0,15,0,5"/>
+                    <TextBlock Name="SerialNumTB" FontSize="16" Margin="0,5" />
+
+                    <TextBlock Text="Методика:" FontSize="16" Margin="0,15,0,5"/>
+                    <TextBlock Name="MethodTB" FontSize="16" Margin="0,5" />
+                </StackPanel>
+
+                <!-- Исполнитель -->
+                <TextBlock Text="Исполнитель:" FontSize="16" Margin="0,15,0,5"/>
+                <ComboBox Name="UserCB" DisplayMemberPath="Surname" FontSize="16" Height="35" 
+                          Margin="0,5" Width="300" HorizontalAlignment="Left" />
+
+                <!-- Статус -->
+                <TextBlock Text="Статус:" FontSize="16" Margin="0,15,0,5"/>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <ComboBox Name="StatusCB" DisplayMemberPath="Name" Width="300" 
+                              FontSize="16" Height="35" Margin="0,0,10,0"/>
+                    <Button Content="+" Width="30" Click="AddStatusBtn_Click" 
+                            Style="{StaticResource SecondaryButton}"/>
+                    <Button Content="-" Width="30" Name="DeleteStatusBtn" Click="DeleteStatusBtn_Click" 
+                            Style="{StaticResource SecondaryButton}"/>
+                </StackPanel>
+
+                <!-- Даты и примечания -->
+                <TextBlock Text="Дата ожидаемого окончания:" FontSize="16" Margin="0,15,0,5"/>
+                <DatePicker Name="DatePlanEndDP" FontSize="16" Height="35" Margin="0,5" Width="300" HorizontalAlignment="Left" />
+                <TextBlock Text="Дата фактического окончания:" FontSize="16" Margin="0,15,0,5"/>
+                <DatePicker Name="DateFactEndDP" FontSize="16" Height="35" Margin="0,5" Width="300" HorizontalAlignment="Left" />
+                <TextBlock Text="Примечания:" FontSize="16" Margin="0,15,0,5"/>
+                <TextBox Name="DescriptTB" FontSize="16" Height="100" Margin="0,5" 
+                         AcceptsReturn="True" TextWrapping="Wrap"/>
+
+                <!-- Кнопки -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20">
+                    <Button Name="SaveCheckBtn" Content="Сохранить проверку" Click="SaveCheckBtn_Click" 
+                    Style="{StaticResource AccentButton}" Width="200" 
+                    FontSize="16" Height="35"/>
+                    <Button Name="DeleteCheckBtn" Content="Удалить проверку" Click="DeleteCheckBtn_Click"
+                    Style="{StaticResource SecondaryButton}" Background="Red" Foreground="White"
+                    Width="180" Height="35" FontSize="16" Margin="0,0,10,0" Visibility="Collapsed"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

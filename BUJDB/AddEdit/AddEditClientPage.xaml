@@ -1,0 +1,47 @@
+﻿<Page x:Class="BUJDB.AddEdit.AddEditClientPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BUJDB.AddEdit"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Заявитель">
+
+    <Grid Style="{StaticResource MainWindowLayout}">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Vertical" Margin="15,15,15,0">
+                    <TextBlock Margin="0,5" FontSize="16">Организация:</TextBlock>
+                    <TextBox Margin="0,5" FontSize="16" Name="CompanyTB" HorizontalAlignment="Left" Width="300"/>
+                    <TextBlock Margin="0,5" FontSize="16">Фамилия:</TextBlock>
+                    <TextBox Margin="0,5" FontSize="16" Name="CSurnameTB" HorizontalAlignment="Left" Width="300"/>
+                    <TextBlock Margin="0,5" FontSize="16">Имя:</TextBlock>
+                    <TextBox Margin="0,5" FontSize="16" Name="CNameTB" HorizontalAlignment="Left" Width="300"/>
+                    <TextBlock Margin="0,5" FontSize="16">Отчество:</TextBlock>
+                    <TextBox Margin="0,5" FontSize="16" Name="CPatronimycTB" HorizontalAlignment="Left" Width="300"/>
+                    <TextBlock Margin="0,5" FontSize="16">Контактная информация:</TextBlock>
+                </StackPanel>
+                <StackPanel Name="ContactsSP" Grid.Row="1" Margin="15,0,15,0"/>
+                <StackPanel Grid.Row="2" Orientation="Vertical" Margin="15,0,15,15">
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <Button Content="Добавить контакт" FontSize="16" Name="AddContactBtn" Click="AddContactBtn_Click"
+                                Width="200" Margin="0,0,10,0" Style="{StaticResource SecondaryButton}" Height="35"/>
+                        <Button Content="Добавить тип контакта" FontSize="16" Name="AddContactTypeBtn" Click="AddContactTypeBtn_Click"
+                                Width="200" Margin="0,0,10,0" Style="{StaticResource SecondaryButton}" Height="35"/>
+                        <Button Content="Удалить тип контакта" FontSize="16" Name="DeleteContactTypeBtn" Click="DeleteContactTypeBtn_Click" 
+                                Width="200" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Height="35"/>
+                    </StackPanel>
+                    <Button Content="Сохранить заявителя" Name="SaveClientBtn" Click="SaveClientBtn_Click"
+                        Style="{StaticResource AccentButton}" Width="200" HorizontalAlignment="Right" FontSize="16" Height="35" Margin="0,5"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

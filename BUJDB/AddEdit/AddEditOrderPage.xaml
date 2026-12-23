@@ -1,0 +1,60 @@
+﻿<Page x:Class="BUJDB.AddEdit.AddEditOrderPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="1000" d:DesignWidth="900"
+      Title="Заявка">
+    <Grid Style="{StaticResource MainWindowLayout}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <!-- Основные поля -->
+                <TextBlock Text="Название заявки:" FontSize="16" Margin="0,5"/>
+                <TextBox Name="OrderNameTB" Tag="Name" FontSize="16" Margin="0,5" Width="300" HorizontalAlignment="Left"/>
+
+                <TextBlock Text="Заявитель:" FontSize="16" Margin="0,5"/>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <ComboBox Name="ClientCB" DisplayMemberPath="Company" Width="300" FontSize="16" Margin="0,0,10,0"/>
+                    <Button Content="Добавить заявителя" Click="AddClientBtn_Click" Style="{StaticResource SecondaryButton}" Width="200" FontSize="16" Height="35"/>
+                </StackPanel>
+
+                <TextBlock Text="Дата открытия:" FontSize="16" Margin="0,5"/>
+                <DatePicker Tag="DateOpen" Name="DateOpenDP" FontSize="16" Margin="0,5" Width="300" HorizontalAlignment="Left"/>
+
+                <!-- Статус -->
+                <TextBlock Text="Статус:" FontSize="16" Margin="0,5"/>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <ComboBox Tag="Status" Name="StatusCB" DisplayMemberPath="Name" Width="300" FontSize="16" Margin="0,0,10,0"/>
+                    <Button Content="Добавить статус" Click="AddStatusBtn_Click" Style="{StaticResource SecondaryButton}" Width="200" FontSize="16" Height="35"/>
+                    <Button Content="Удалить статус" Click="DeleteStatusBtn_Click" 
+            Style="{StaticResource SecondaryButton}" Background="Red" Foreground="White" Width="200" FontSize="16" Height="35" Margin="5,0,0,0"/>
+                </StackPanel>
+
+                <TextBlock Text="Плановая дата окончания:" FontSize="16" Margin="0,5"/>
+                <DatePicker Tag="DatePlan" Name="DatePlanEndDP" FontSize="16" Margin="0,5" Width="300" HorizontalAlignment="Left"/>
+
+                <TextBlock Text="Фактическая дата окончания:" FontSize="16" Margin="0,5"/>
+                <DatePicker Tag="DateFact" Name="DateFactEndDP" FontSize="16" Margin="0,5" Width="300" HorizontalAlignment="Left"/>
+
+                <!-- Удаление заказа -->
+                <StackPanel Orientation="Horizontal" Margin="0,10">
+                    <Button Content="Удалить заявку" Click="DeleteOrderBtn_Click"
+                            Style="{StaticResource SecondaryButton}" Background="Red" Foreground="White"
+                            Width="200" FontSize="16" Height="35" Visibility="{Binding ElementName=DeleteOrderBtn, Path=Visibility}"/>
+                </StackPanel>
+
+                <!-- Комплекты -->
+                <TextBlock Text="Комплекты (АРМ):" FontSize="18" FontWeight="SemiBold" Margin="0,15,0,5"/>
+                <Button Content="+ Добавить комплект" Click="AddSetBtn_Click" Style="{StaticResource AccentButton}" Width="200" HorizontalAlignment="Left" Margin="0,0,0,10" FontSize="16" Height="35"/>
+
+                <StackPanel Name="SetsSP" Margin="0,0,0,20"/>
+                <Button Content="Загрузить данные из Excel" Name="LoadFromExcelBtn" Click="LoadFromExcelBtn_Click"
+                Style="{StaticResource SecondaryButton}" Width="200" HorizontalAlignment="Left" Margin="0,0,0,10" FontSize="16" Height="35"/>
+                <!-- Сохранение -->
+                <Button Content="Сохранить заявку" Click="SaveOrderBtn_Click" Style="{StaticResource AccentButton}" Width="200" HorizontalAlignment="Right" FontSize="16" Margin="0,20" Height="35"/>
+                
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

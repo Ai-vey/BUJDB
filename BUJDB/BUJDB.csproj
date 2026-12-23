@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>DBBUJJ.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Frames\CheckBUJJ.png" />
+    <None Remove="Frames\ClientBUJJ.png" />
+    <None Remove="Frames\DBBUJJ.png" />
+    <None Remove="Frames\OrderBUJJ.png" />
+    <None Remove="Frames\UserBUJJ.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="DBBUJJ.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Npgsql" Version="9.0.3" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="9.0.7" />
+	  <PackageReference Include="ClosedXML" Version="0.104.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Frames\CheckBUJJ.png" />
+    <Resource Include="Frames\ClientBUJJ.png" />
+    <Resource Include="Frames\DBBUJJ.png" />
+    <Resource Include="Frames\OrderBUJJ.png" />
+    <Resource Include="Frames\UserBUJJ.png" />
+  </ItemGroup>
+
+</Project>
